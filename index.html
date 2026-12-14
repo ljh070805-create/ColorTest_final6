@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mrs. GREEN APPLE Fan Page</title>
+<meta name="claude:search" content="A clickable fan web page for the band Mrs. GREEN APPLE made only from three finished screen designs: home, band and member. Clicking HOME, BAND, MEMBER or NEWS in the top menu, or the round BAND and MEMBER buttons, fades to that screen. Also: web prototype, fan site mock-up.">
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: #E4E9DB; overflow: hidden; }
+
+  /* 1920×1080(16:9) 이미지를 비율 그대로 창 안에 맞추기 */
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+
+  /* 화면 전환: 이미지는 그대로, 투명도만 바뀜 */
+  .page { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s .5s; }
+  .page.show { opacity: 1; visibility: visible; transition: opacity .5s ease; }
+  .page > img { width: 1920px; height: 1080px; display: block; user-select: none; -webkit-user-drag: none; }
+  /* 세 화면에 똑같이 쓰는 상단 메뉴 바 (MEMBER 화면의 바를 기준으로) */
+  .page > img.bar { position: absolute; left: 0; top: 0; width: 1920px; height: 88px; }
+
+  /* 이미지 위의 투명한 클릭 영역 (보이지 않음) */
+  .hit { position: absolute; background: transparent; border: 0; padding: 0; cursor: pointer; }
+  .hit.round { border-radius: 50%; }
+
+  @media (prefers-reduced-motion: reduce) { .page, .page.show { transition: none; } }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="page show" id="home">
+    <img src="img/home.jpg" alt="Mrs. GREEN APPLE 팬페이지 메인 화면">
+    <img class="bar" src="img/bar_home.png" alt="">
+    <button class="hit round" data-go="band"   style="left:1655px; top:220px; width:206px; height:206px" aria-label="BAND 페이지로"></button>
+    <button class="hit round" data-go="member" style="left:1650px; top:483px; width:206px; height:206px" aria-label="MEMBER 페이지로"></button>
+  </section>
+
+  <section class="page" id="band">
+    <img src="img/band.jpg" alt="BAND 페이지 화면">
+    <img class="bar" src="img/bar_band.png" alt="">
+  </section>
+
+  <section class="page" id="member">
+    <img src="img/member.jpg" alt="MEMBER 페이지 화면">
+    <img class="bar" src="img/bar_member.png" alt="">
+  </section>
+
+  <!-- 상단 메뉴 클릭 영역 (세 화면 공통) -->
+  <button class="hit" data-go="home"   style="left:1190px; top:14px; width:124px; height:62px" aria-label="HOME"></button>
+  <button class="hit" data-go="band"   style="left:1372px; top:14px; width:112px; height:62px" aria-label="BAND"></button>
+  <button class="hit" data-go="member" style="left:1546px; top:14px; width:160px; height:62px" aria-label="MEMBER"></button>
+  <button class="hit" data-go="home"   style="left:58px; top:4px; width:76px; height:80px" aria-label="홈으로"></button>
+  <button class="hit" data-go="home"   style="left:1768px; top:14px; width:114px; height:62px" aria-label="NEWS"></button>
+
+</div>
+
+<script>
+{
+  const stage = document.getElementById('stage');
+  function fit() {
+    const w = window.innerWidth, h = window.innerHeight;
+    const s = Math.min(w / 1920, h / 1080);
+    stage.style.transform = 'translate(' + (w - 1920 * s) / 2 + 'px,' + (h - 1080 * s) / 2 + 'px) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  function go(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.toggle('show', p.id === name));
+  }
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+}
+</script>
+</body>
+</html>
